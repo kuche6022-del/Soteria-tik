@@ -1,30 +1,44 @@
-# School Attendance Management Website
+# Soteria School Attendance
 
-A responsive browser-based attendance manager for:
-- Business Administration
-- Computer Science
-- Accountancy
-- Foundation, ND1 and ND2
+A responsive, Supabase-backed attendance portal for Soteria Business School.
 
-## Included
-- Student register (add, edit, search, filter and delete)
-- Class attendance marking (Present, Absent, Late, Excused)
-- Attendance history, CSV export and printable class sheets
-- Lecturer and administrator signature spaces on printouts
-- Timetable manager
-- School/session settings
-- JSON backup and restore
-- Responsive desktop, tablet and mobile layout
+## Features
+- Secure email/password sign-in for administrators and students
+- Student self-registration with name, matric/registration number, department and class
+- Admin-only attendance marking: Present, Absent, Late or Excused
+- Student view of their own attendance history and attendance rate
+- Online records shared between devices through Supabase
+- Mobile-responsive interface
 
-## Run locally
-Open `index.html` in a modern browser. No build command or package installation is required.
+## Open / deploy
+The site is a static app. Open `index.html` for a quick local preview (online authentication requires internet access).
 
-## Deploy on Render
-1. Upload the contents of this ZIP to a GitHub repository (make `index.html` the repository root file).
-2. In Render choose **New + → Static Site** and connect the repository.
-3. Build command: leave blank.
-4. Publish directory: `.`
-5. Deploy.
+To publish on Render:
+1. Open the Render dashboard and create or update a **Static Site** connected to this repository.
+2. Build command: leave blank.
+3. Publish directory: `.`
+4. Deploy the latest commit.
 
-## Important data note
-This version saves information in the browser's local storage on the device/browser being used. It is suitable as a working prototype or single-device register. It does not synchronise records between lecturers or devices and does not provide secure user accounts. For a school-wide live system, connect a secure database and authentication service before using it as the official central attendance register. Download JSON backups regularly.
+If your existing Render/Cloudflare deployment is connected to this GitHub repository, it should redeploy after the latest commit.
+
+## Supabase setup
+This site is already configured with the Soteria project URL and its **publishable** browser key. No service-role/secret key is stored in the website.
+
+The database has attendance-specific tables with Row Level Security:
+- `attendance_profiles`
+- `attendance_sessions`
+- `attendance_marks`
+
+A database trigger creates a student profile after a student signs up. Admin role is assigned from the existing trusted `admins` table; students cannot promote themselves to admin.
+
+## First use
+- Administrator: sign in with the administrator account already created in the school's Supabase Auth. The existing admin account has been linked to the attendance administrator profile. Use the admin's existing password; it is not stored in this repository.
+- Students: select **Create student account**, fill in their school details and register. If email confirmation is enabled, confirm the email before signing in.
+- Admin: open **Mark attendance**, choose date/department/class, click **Load student list**, choose each status, and **Save attendance marks**.
+- Students: sign in to view their own attendance summary and history.
+
+## Supabase Auth URL configuration
+In Supabase Dashboard → Authentication → URL Configuration, set the Site URL to your deployed website URL and add that URL to the Redirect URLs list. Email confirmation links must point back to the deployed site.
+
+## Security
+RLS policies enforce admin write access and student-owned attendance visibility. Keep the Supabase service-role or secret key out of the browser and GitHub. The publishable key included in the HTML is intended for public client use and is protected by RLS.
