@@ -21,12 +21,11 @@ const SUPABASE_KEY='sb_publishable_eLNK9HH2ypMhCYougPGPcw_AVfyRltA';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let user=null,profile=null,roster=[];
 const weekdayNames=['','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const $=id=>document.getElementById(id);
 function applyTheme(theme){document.documentElement.dataset.theme=theme;const label=theme==='dark'?'☀️ Light mode':'🌙 Dark mode';$('themeToggle').textContent=label;$('authTheme').textContent=label;try{localStorage.setItem('soteria-attendance-theme',theme)}catch(e){}}
 let savedTheme='light';try{savedTheme=localStorage.getItem('soteria-attendance-theme')||'light'}catch(e){}applyTheme(savedTheme);
 $('themeToggle').onclick=()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
 $('authTheme').onclick=()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
-
-const $=id=>document.getElementById(id);
 const dateNow=()=>new Date().toLocaleDateString('en-CA');
 function msg(id,text,kind='error'){ $(id).textContent=text;$(id).className=kind}
 $('showRegister').onclick=()=>{$('loginForm').classList.add('hidden');$('registerForm').classList.remove('hidden')};
