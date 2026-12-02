@@ -13,6 +13,51 @@
 <section id="dashboard" class="page"><div class="head"><div><h2>Dashboard</h2><p class="muted">Your school attendance overview.</p></div></div><div id="metrics" class="cards"></div><div class="panel"><h3 id="dashboardHeading">Recent attendance</h3><div id="recent"></div></div><div class="panel hidden" id="adminDeptPanel"><h3>Students by department and class</h3><div id="deptSummary"></div></div></section>
 <section id="mark" class="page hidden"><div class="head"><div><h2>Mark attendance</h2><p class="muted">Only authorized administrators can submit attendance.</p></div></div><div class="panel"><div class="formgrid"><label>Date<input type="date" id="attDate"></label><label>Department<select id="attDept"><option>Computer Science</option><option>Business Administration</option><option>Accountancy</option></select></label><label>Class / level<select id="attLevel"><option>Foundation</option><option>ND1</option><option>ND2</option></select></label><label>Class / subject<input id="attTitle" placeholder="e.g. Morning lecture"></label></div><div class="actions" style="display:flex;gap:8px;margin:15px 0;flex-wrap:wrap"><button class="secondary" id="allPresent">Mark all present</button><button class="secondary" id="loadRoster">Load student list</button></div><div id="roster"></div><button id="saveMarks" style="margin-top:15px">Save attendance marks</button><p id="markMessage"></p></div></section>
 <section id="history" class="page hidden"><div class="head"><div><h2>Attendance history</h2><p class="muted">Attendance records saved securely in the school database.</p></div></div><div class="panel"><div id="historyTable"></div></div></section>
+<section id="students" class="page hidden">
+ <div class="head"><div><h2>Students</h2><p class="muted">Add students and manage their department and class registration.</p></div></div>
+ <div class="panel">
+  <h3>Add / pre-register student</h3>
+  <div class="formgrid">
+   <label>Student full name<input id="enName" placeholder="Full name"></label>
+   <label>Matric number<input id="enMatric" placeholder="Matric number"></label>
+   <label>Email (optional)<input id="enEmail" type="email" placeholder="Student email"></label>
+   <label>Department<select id="enDept"><option>Computer Science</option><option>Business Administration</option><option>Accountancy</option></select></label>
+   <label>Class / level<select id="enLevel"><option>Foundation</option><option>ND1</option><option>ND2</option></select></label>
+  </div>
+  <button id="addEnrollment" type="button" style="margin-top:14px">Add student</button>
+  <p id="studentMessage" class="error"></p>
+ </div>
+ <div class="panel"><div id="studentTable"><div class="empty">Student records will appear here.</div></div></div>
+</section>
+<section id="timetable" class="page hidden">
+ <div class="head"><div><h2>Class timetable</h2><p class="muted">Students can view their class timetable. Administrators can add and edit entries.</p></div></div>
+ <div id="timetableAdminTools" class="panel hidden">
+  <div class="head"><h3>Manage timetable</h3><button id="newTimetable" type="button">Add timetable entry</button></div>
+  <div id="timetableEditor" class="hidden">
+   <h3 id="timetableFormTitle">Add timetable entry</h3>
+   <input id="ttId" type="hidden">
+   <div class="formgrid">
+    <label>Department<select id="ttDept"><option>Computer Science</option><option>Business Administration</option><option>Accountancy</option></select></label>
+    <label>Class / level<select id="ttLevel"><option>Foundation</option><option>ND1</option><option>ND2</option></select></label>
+    <label>Day<select id="ttDay"><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option><option value="7">Sunday</option></select></label>
+    <label>Course / subject<input id="ttCourse" placeholder="Course title"></label>
+    <label>Start time<input id="ttStart" type="time"></label>
+    <label>End time<input id="ttEnd" type="time"></label>
+    <label>Lecturer<input id="ttLecturer" placeholder="Lecturer name"></label>
+    <label>Venue<input id="ttVenue" placeholder="Classroom / venue"></label>
+   </div>
+   <div style="display:flex;gap:8px;margin-top:14px"><button id="saveTimetable" type="button">Save timetable</button><button id="cancelTimetable" class="secondary" type="button">Cancel</button></div>
+   <p id="timetableMessage" class="error"></p>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="formgrid">
+   <label>Filter department<select id="filterDept"><option value="">All departments</option><option>Computer Science</option><option>Business Administration</option><option>Accountancy</option></select></label>
+   <label>Filter class<select id="filterLevel"><option value="">All classes</option><option>Foundation</option><option>ND1</option><option>ND2</option></select></label>
+  </div>
+  <div id="timetableTable" style="margin-top:15px"><div class="empty">Timetable entries will appear here.</div></div>
+ </div>
+</section>
 </div></main></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
