@@ -141,7 +141,9 @@ async function loadHistory(){
   }
  }
  const admin=profile.role==='admin';
- $('historyTable').innerHTML='<div class="tablewrap"><table><thead><tr>'+(admin?'<th>Student name</th><th>Matric number</th>':'')+'<th>Date</th><th>Department / class</th><th>Session</th><th>Status</th></tr></thead><tbody>'+data.map(m=>{const s=m.attendance_sessions||{},student=names[m.student_id]||{};return '<tr>'+(admin?'<td>'+esc(student.name||'Student')+'</td><td>'+esc(student.matric||'—')+'</td>':'')+'<td>'+esc(s.attendance_date||m.marked_at.slice(0,10))+'</td><td>'+esc(s.department||'')+' / '+esc(s.class_level||'')+'</td><td>'+esc(s.title||'Attendance')+'</td><td><span class="pill '+esc(m.status)+'">'+esc(m.status.toUpperCase())+'</span></td></tr>'}).join('')+'</tbody></table></div>';
+ const studentName=profile.full_name||user.email||'Student';
+ const studentMatric=profile.student_number||'—';
+ $('historyTable').innerHTML='<div class="tablewrap"><table><thead><tr><th>Student name</th><th>Matric number</th><th>Date</th><th>Department / class</th><th>Session</th><th>Status</th></tr></thead><tbody>'+data.map(m=>{const s=m.attendance_sessions||{},student=names[m.student_id]||{};return '<tr><td>'+esc(admin?(student.name||'Student'):studentName)+'</td><td>'+esc(admin?(student.matric||'—'):studentMatric)+'</td><td>'+esc(s.attendance_date||m.marked_at.slice(0,10))+'</td><td>'+esc(s.department||'')+' / '+esc(s.class_level||'')+'</td><td>'+esc(s.title||'Attendance')+'</td><td><span class="pill '+esc(m.status)+'">'+esc(m.status.toUpperCase())+'</span></td></tr>'}).join('')+'</tbody></table></div>';
 }
 db.auth.getSession().then(({data})=>{if(data.session)start(data.session.user)});
 </script></body></html>
